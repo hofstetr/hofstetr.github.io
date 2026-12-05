@@ -172,7 +172,7 @@ If your enterprise uses internally signed or enterprise CA certificates, upload 
 <ul>
   <li><strong>TLS Certificate (server.crt):</strong> Upload your PEM/CRT public certificate or certificate chain file.</li>
   <li><strong>TLS Private Key (server.key):</strong> Upload your PEM private key file.</li>
-  <li><strong>Cognos CA Certificate (cognos.pem):</strong> Optional. Upload the PEM CA certificate required to verify connections to your Cognos server over SSL/TLS.</li>
+  <li><strong>Cognos CA Certificate (cognos.pem):</strong> Optional. Upload the PEM CA certificate used to validate your Cognos server's SSL/TLS certificate. This is typically required only for self-signed or internal enterprise CAs, as certificates issued by common public certificate authorities are already trusted.</li>
 </ul>
 <p>
 SimpliFreeze automatically mounts these credentials into <code>/opt/simplifreeze/deploy/certs/</code> for the NGINX reverse proxy container to ensure secure, trusted connections.
