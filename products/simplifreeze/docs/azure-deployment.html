@@ -430,30 +430,46 @@ docker compose up -d</code></pre>
     <code>/opt/simplifreeze/docker-compose.yml</code><br>
     Defines the SimpliFreeze services (web, nginx, db) and their configuration.
   </li>
-  <li>
-    <strong>Log Files (via Docker):</strong>
-    <pre><code>docker compose logs -f web
-docker compose logs -f nginx
-docker compose logs -f db</code></pre>
-    Logs are streamed from containers rather than stored as files.
-  </li>
 </ul>
 
-<p>
-  These locations are consistent across all Azure plans and do not change when resizing the VM or updating SimpliFreeze.
-</p>
-
 <p><strong>Recommended Diagnostic Workflow:</strong></p>
+<p>
+  Logs are streamed from containers rather than stored as static files. These commands remain consistent across all Azure VM plans, VM resizes, and SimpliFreeze updates.
+</p>
 <ol>
-  <li>Start with <code>docker compose logs -f simplifreeze-web-1</code> to identify application-level errors.</li>
-  <li>Check <code>docker compose logs -f simplifreeze-nginx-1</code> for certificate or routing issues.</li>
-  <li>Review <code>docker compose logs -f simplifreeze-db-1</code> for database initialization or storage issues.</li>
-  <li>Temporarily set <code>LOG_LEVEL=DEBUG</code> in <code>.env</code> for deeper insight into Cognos REST interactions, then run <code>docker compose up -d</code> to apply changes.</li>
+  <li>Change to the application directory: <code>cd /opt/simplifreeze</code></li>
+  <li>Start with <code>sudo docker compose logs -f web</code> to identify application-level or Cognos REST API errors.</li>
+  <li>Check <code>sudo docker compose logs -f nginx</code> for TLS certificate or reverse-proxy routing issues.</li>
+  <li>Review <code>sudo docker compose logs -f db</code> for PostgreSQL startup, connection, or storage issues.</li>
+  <li>Temporarily set <code>LOG_LEVEL=DEBUG</code> in <code>/opt/simplifreeze/.env</code> for deeper insight into Cognos REST interactions, run <code>sudo docker compose up -d</code> to apply changes, and revert the setting once troubleshooting finishes.</li>
 </ol>
 
 <blockquote>
   <strong>Note:</strong> Always return <code>LOG_LEVEL</code> to <code>INFO</code> after troubleshooting to avoid excessive log output.
 </blockquote>
+
+<h2>Related Resources</h2>
+<p>
+  The following resources provide additional guidance for configuring and troubleshooting SimpliFreeze deployments:
+</p>
+<ul>
+  <li>
+    <a href="https://www.hofstetr.cloud/products/simplifreeze/#get-started">SimpliFreeze Local Deployment Guide</a>
+    — Included in the trial download bundle; covers manual Docker Compose setup and deeper configuration details that are provisioned automatically on Azure.
+  </li>
+  <li>
+    <a href="https://docs.docker.com/compose/">Docker Compose Documentation</a>
+    — Reference for multi-container service management and log inspection.
+  </li>
+  <li>
+    <a href="https://docs.docker.com/engine/">Docker Engine Documentation</a>
+    — Reference for container runtime diagnostics, networking, and daemon behavior.
+  </li>
+  <li>
+    <a href="https://www.ibm.com/docs/en/cognos-analytics">IBM Cognos Analytics Documentation</a>
+    — Official documentation for Cognos 12.2.0 administration, security, and REST API configuration.
+  </li>
+</ul>
 
 <footer>
   <p>© 2026 Hofstetter Computer Consulting LLC, All rights reserved. IBM and Cognos are trademarks of International Business Machines Corporation.</p>
